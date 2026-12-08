@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+
+# Entornos
+.venv/
+.uv/
+.claude/
+.pytest_cache/

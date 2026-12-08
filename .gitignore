@@ -1,0 +1,21 @@
+# Entornos
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secretos
+.env
+
+# Archivos comprimidos y temporales
+*.rar
+*.zip
+*.bak
+*.tmp

@@ -1,0 +1,56 @@
+@prefix ex:   <http://example.org/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# -------------------------------------------------------------
+# Esquema Ontológico (RDFS)
+# -------------------------------------------------------------
+ex:Persona a rdfs:Class ;
+    rdfs:label "Persona" .
+
+ex:Autor a rdfs:Class ;
+    rdfs:subClassOf ex:Persona ;
+    rdfs:label "Autor" .
+
+ex:Libro a rdfs:Class ;
+    rdfs:label "Libro" .
+
+ex:tieneAutor a rdf:Property ;
+    rdfs:domain ex:Libro ;
+    rdfs:range ex:Autor ;
+    rdfs:label "tiene autor" .
+
+ex:titulo a rdf:Property ;
+    rdfs:domain ex:Libro ;
+    rdfs:range xsd:string ;
+    rdfs:label "título" .
+
+ex:nombre a rdf:Property ;
+    rdfs:domain ex:Persona ;
+    rdfs:range xsd:string ;
+    rdfs:label "nombre" .
+
+# -------------------------------------------------------------
+# Instancias y Datos
+# -------------------------------------------------------------
+ex:cervantes a ex:Autor ;
+    ex:nombre "Miguel de Cervantes" .
+
+ex:shakespeare a ex:Autor ;
+    ex:nombre "William Shakespeare" .
+
+ex:orwell a ex:Autor ;
+    ex:nombre "George Orwell" .
+
+ex:quijote a ex:Libro ;
+    ex:titulo "Don Quijote de la Mancha" ;
+    ex:tieneAutor ex:cervantes .
+
+ex:hamlet a ex:Libro ;
+    ex:titulo "Hamlet" ;
+    ex:tieneAutor ex:shakespeare .
+
+ex:mil_novecientos_ochenta_y_cuatro a ex:Libro ;
+    ex:titulo "1984" ;
+    ex:tieneAutor ex:orwell .

@@ -1,0 +1,35 @@
+{
+  "diagnostico": "El conjunto de imágenes presenta fallas graves en todos los casos. Ninguna cumple con los requisitos de contenido ni de claridad. Es necesario regenerar cada recurso incorporando los elementos faltantes, eliminando textos distractores y asegurando que las representaciones visuales correspondan al objetivo de la lección sobre derivadas.",
+  "actividades": [
+    {
+      "numero": 1,
+      "clasificacion": "no recomendada",
+      "razon": "Faltan la recta secante, los puntos de intersección y la ladera del metrocable. El metrocable flota sin contexto.",
+      "recomendacion": "Regenerar la imagen mostrando la ladera, la recta secante y los dos puntos de corte. Usar colores claros y eliminar fondo blanco vacío."
+    },
+    {
+      "numero": 2,
+      "clasificacion": "no recomendada",
+      "razon": "No aparece el triángulo rectángulo bajo la curva y el tanque está medio lleno, lo que confunde la representación de una razón de cambio.",
+      "recomendacion": "Crear una nueva versión con el triángulo pequeño bajo la curva y con el nivel de agua a la mitad o menos. Quitar todo texto y números que distraigan."
+    },
+    {
+      "numero": 3,
+      "clasificacion": "no recomendada",
+      "razon": "No se muestra la carretera con dos tramos ni las rectas de distinta inclinación. Aparece una curva y área sombreada que no corresponde al objetivo.",
+      "recomendacion": "Diseñar una carretera con dos segmentos lineales de diferentes pendientes y representar cada uno en el plano cartesiano. Eliminar etiquetas y números innecesarios."
+    },
+    {
+      "numero": 4,
+      "clasificacion": "no recomendada",
+      "razon": "Falta la recta tangente y el punto de tangencia. La curva roja no se asemeja al río ilustrado.",
+      "recomendacion": "Añadir una recta tangente que toque la curva en un solo punto y marcar ese punto. Ajustar la forma de la curva para que recuerde al cauce del río."
+    },
+    {
+      "numero": 5,
+      "clasificacion": "no recomendada",
+      "razon": "La parte izquierda no es una gráfica y la curva naranja no corresponde a la derivada de la curva creciente. No hay etiquetas de ejes.",
+      "recomendacion": "Reemplazar el dibujo del contenedor por una gráfica de consumo de energía. Dibujar la derivada correcta y etiquetar ambos ejes. Quitar letras y números superfluos."
+    }
+  ]
+}
