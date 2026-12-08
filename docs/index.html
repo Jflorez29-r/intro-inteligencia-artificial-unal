@@ -301,6 +301,7 @@ const P = [
     desc:"Sistema experto + lógica difusa + ontología OWL, integrados por un traductor que convierte el grafo en hechos del motor de reglas.",
     stack:["Experta","rdflib","OWL-RL","scikit-fuzzy","pytest","uv"], metric:"17 tests pasando",
     points:["Arquitectura modular en src/ con contratos entre módulos.","Traductor dinámico: el conocimiento del dominio no queda quemado en el código.","Suite de pytest para ontología, sistema experto y traductor."],
+    mine:["Módulo de ontología completo: modelado en Turtle, carga del grafo, razonamiento OWL-RL y sus tests.","Aportes al sistema basado en reglas (Experta)."],
     dir:"01-ia-clasica/practica-1-sistema-hibrido-juridico", nb:"01-ia-clasica/practica-1-sistema-hibrido-juridico/practica_1_sistema_hibrido.ipynb", pdf:"01-ia-clasica/practica-1-sistema-hibrido-juridico/informe.pdf" },
   { id:"t4", c:"c2", team:false, title:"Aprendizaje supervisado", kind:"Taller 4",
     desc:"Árboles CART, KNN y SVM sobre datasets reales, cada uno con su cálculo manual.",
@@ -385,6 +386,7 @@ grid.addEventListener("click", e => {
   document.getElementById("dlg-body").innerHTML = `
     <p style="color:var(--muted)">${p.desc}</p>
     <h4>Qué se hizo</h4><ul>${p.points.map(x => `<li>${x}</li>`).join("")}</ul>
+    ${p.mine ? `<h4>Mi aporte</h4><ul>${p.mine.map(x => `<li style="color:var(--text)">${x}</li>`).join("")}</ul>` : ""}
     <h4>Stack</h4><div class="pills">${p.stack.map(s => `<span class="pill">${s}</span>`).join("")}</div>
     <div class="dlg-links">
       <a class="btn primary" href="${tree(p.dir)}">Ver en GitHub ↗</a>

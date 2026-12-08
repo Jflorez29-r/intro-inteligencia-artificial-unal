@@ -49,6 +49,10 @@ jupyter notebook practica_1_sistema_hibrido.ipynb
 ```
 Ver [`docs/compatibilidad_python_experta.md`](docs/compatibilidad_python_experta.md) para los detalles de compatibilidad de `experta` con Python moderno.
 
+## Mi aporte
+- **Módulo de ontología completo**: modelado del dominio jurídico en Turtle, carga del grafo y razonamiento con OWL-RL (`src/ontologia/`, `ontologia_juridica.ttl`, `tests/test_ontologia.py`).
+- **Sistema basado en reglas**: aportes al módulo del sistema experto (`src/experto/`).
+
 ## Equipo
 | Integrante | GitHub |
 |---|---|
