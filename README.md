@@ -1,13 +1,29 @@
-<p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/UNAL_Logosimbolo.svg" width="150" alt="Universidad Nacional de Colombia">
-</p>
+<div align="center">
 
-<h1 align="center">Introducción a la Inteligencia Artificial</h1>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=190&color=0:0f2027,50:203a43,100:2c5364&text=Introducci%C3%B3n%20a%20la%20IA&fontColor=ffffff&fontSize=44&fontAlignY=36&desc=De%20reglas%20a%20agentes%20%C2%B7%20UNAL%20Medell%C3%ADn&descAlignY=58&descSize=18" alt="Introducción a la Inteligencia Artificial" />
 
-<p align="center">
-  Talleres y prácticas del curso <b>Introducción a la Inteligencia Artificial (3010476)</b><br>
-  Facultad de Minas · Universidad Nacional de Colombia · Sede Medellín · 2026
-</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/UNAL_Logosimbolo.svg" width="110" alt="Universidad Nacional de Colombia">
+
+<a href="https://jflorez29-r.github.io/intro-inteligencia-artificial-unal/">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1200&color=2C5364&center=true&vCenter=true&width=600&lines=Sistemas+expertos+%C2%B7+Ontolog%C3%ADas+%C2%B7+L%C3%B3gica+difusa;Machine+learning+%C2%B7+Redes+neuronales;Difusi%C3%B3n+%C2%B7+LLMs+%C2%B7+Agentes+con+LangChain" alt="Typing SVG" />
+</a>
+
+Talleres y prácticas del curso **Introducción a la Inteligencia Artificial (3010476)**<br>
+Facultad de Minas · Universidad Nacional de Colombia · Sede Medellín · 2026
+
+<a href="https://jflorez29-r.github.io/intro-inteligencia-artificial-unal/"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Ver%20portafolio%20interactivo-2c5364?style=for-the-badge" alt="Ver portafolio interactivo"></a>
+
+</div>
+
+<table align="center">
+  <tr>
+    <td align="center"><b>11</b><br><sub>trabajos</sub></td>
+    <td align="center"><b>32</b><br><sub>notebooks</sub></td>
+    <td align="center"><b>17</b><br><sub>tests pasando</sub></td>
+    <td align="center"><b>0.873</b><br><sub>F1 macro · Práctica 2</sub></td>
+    <td align="center"><b>5 tools</b><br><sub>agente · Práctica 3</sub></td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white" alt="Python">
@@ -48,6 +64,38 @@ Este repositorio reúne el trabajo práctico del curso, organizado en sus tres c
 | [Taller · Modelos de difusión](03-ia-generativa-y-agentica/talleres/taller-modelos-de-difusion) | Individual | Stable Diffusion, cross-attention, AdaLN, MM-DiT | PyTorch, Diffusers |
 | [**Práctica 3 · Agente de imágenes para cálculo**](03-ia-generativa-y-agentica/practica-3-agente-imagenes-calculo) | Equipo | Agente con tools que genera, evalúa y regenera imágenes | LangChain, LangGraph, FLUX.1, Gemini |
 
+## Destacados
+
+<details open>
+<summary><b>🤖 Práctica 3 · Agente que genera, evalúa y regenera imágenes</b></summary>
+<br>
+
+Un agente LangGraph con 5 tools planifica una secuencia didáctica sobre la derivada, genera cada imagen con FLUX.1, la revisa con un LLM con visión y la regenera si no pasa la validación (máx. 3 intentos), con registro completo de sus decisiones.
+
+<p align="center"><img src="03-ia-generativa-y-agentica/practica-3-agente-imagenes-calculo/salida/resumen_imagenes.png" alt="Imágenes del caso de estudio"></p>
+</details>
+
+<details>
+<summary><b>📊 Práctica 2 · 8 escenarios × 4 modelos, cifras verificadas automáticamente</b></summary>
+<br>
+
+| Modelo | F1 macro máximo |
+|---|---|
+| Red neuronal | **0.873** (ROC-AUC 0.988) |
+| Árbol de decisión | 0.846 |
+| SVM (RBF) | 0.832 |
+| KNN | 0.781 |
+
+El balanceo con SMOTENC fue el factor de mayor impacto (árbol: 0.707 → 0.846). Una celda final compara 12 cifras del informe con la ejecución.
+</details>
+
+<details>
+<summary><b>⚖️ Práctica 1 · IA simbólica integrada y probada</b></summary>
+<br>
+
+Ontología OWL → razonador → traductor → motor de reglas, más un módulo difuso. Código modular en `src/` con **17 tests de pytest** en verde.
+</details>
+
 ## Enfoque de datos
 Aunque es un curso de IA, varios trabajos se apoyan en prácticas de ingeniería de datos:
 - **Pipelines reproducibles**: preprocesamiento ajustado solo con entrenamiento, semillas fijas y verificación automática de cifras contra el informe (Práctica 2).
@@ -70,3 +118,7 @@ Los notebooks de deep learning y difusión están pensados para Google Colab con
 Prácticas en equipo con Luisa María Rendón Grajales, Jerónimo Hoyos Botero ([@JeroHoyos](https://github.com/JeroHoyos)) y Juanita Valentina Rosero Rosero.
 
 <sub>Trabajo académico del curso dictado por el profesor Jaime Alberto Guzmán Luna. Los enunciados pertenecen al curso y no se incluyen aquí.</sub>
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:2c5364,100:0f2027&section=footer" alt="" />
+</div>
