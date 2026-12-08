@@ -322,6 +322,7 @@ const P = [
     desc:"8 escenarios de preprocesamiento × 4 clasificadores + K-Means y DBSCAN, con verificación automática de cifras.",
     stack:["pandas","scikit-learn","imbalanced-learn","Keras","PCA"], metric:"F1 macro 0.873 · ROC-AUC 0.988",
     points:["Muestreo estratificado, split 70/15/15 y preprocesamiento sin fuga de datos.","One-Hot, ordinal, StandardScaler, outliers Z-score y SMOTENC.","Celda final que compara 12 cifras del informe con la ejecución."],
+    mine:["Componente no supervisado completo: K-Means (codo y silhouette), DBSCAN, PCA en 2D, perfil de clusters y comparación con las clases reales (ARI)."],
     dir:"02-machine-learning/practica-2-prediccion-obesidad", nb:"02-machine-learning/practica-2-prediccion-obesidad/practica_2_prediccion_obesidad.ipynb", pdf:"02-machine-learning/practica-2-prediccion-obesidad/informe.pdf", video:"https://youtu.be/tutQMbrMO-I" },
   { id:"tc", c:"c3", team:false, title:"CNN e IA generativa", kind:"Taller",
     desc:"Visión con CNN, auto-atención desde cero, GPT-2 en español y comparación de LLMs vía API.",

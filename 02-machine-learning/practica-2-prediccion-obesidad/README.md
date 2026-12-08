@@ -47,6 +47,9 @@ pip install pandas numpy scikit-learn imbalanced-learn tensorflow matplotlib sea
 jupyter notebook practica_2_prediccion_obesidad.ipynb
 ```
 
+## Mi aporte
+- **Componente de aprendizaje no supervisado completo**: K-Means (selección de *k* por codo y silhouette), DBSCAN (MinPts y ε), proyección en 2D con PCA, perfil de los clusters, asignación de los registros de prueba y comparación con las clases reales mediante ARI.
+
 ## Equipo
 | Integrante | GitHub |
 |---|---|
