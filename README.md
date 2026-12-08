@@ -115,7 +115,7 @@ Los notebooks de deep learning y difusión están pensados para Google Colab con
 ## Autor
 **Rafael Junior Flórez Rivera** · [@Jflorez29-r](https://github.com/Jflorez29-r)
 
-Prácticas en equipo con Luisa María Rendón Grajales, Jerónimo Hoyos Botero ([@JeroHoyos](https://github.com/JeroHoyos)) y Juanita Valentina Rosero Rosero.
+Prácticas en equipo con Luisa María Rendón Grajales, Jerónimo Hoyos Botero ([@JeroHoyos](https://github.com/JeroHoyos)) 
 
 <sub>Trabajo académico del curso dictado por el profesor Jaime Alberto Guzmán Luna. Los enunciados pertenecen al curso y no se incluyen aquí.</sub>
 
