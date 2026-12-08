@@ -196,7 +196,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space
 <section id="ruta" class="reveal">
   <div class="wrap">
     <h2>La ruta del curso</h2>
-    <p class="sub">Tres cortes, cada uno cierra con una práctica en equipo. Haz clic en un corte para filtrar sus proyectos.</p>
+    <p class="sub">Tres cortes, cada uno cierra con un proyecto en equipo. Haz clic en un corte para filtrar sus proyectos.</p>
     <div class="timeline">
       <div class="phase" data-goto="c1" tabindex="0" role="button"><span class="n">01 · IA clásica</span><h3>Conocimiento simbólico</h3><p>Sistemas expertos con reglas, ontologías RDF/OWL con razonamiento y lógica difusa.</p></div>
       <div class="phase" data-goto="c2" tabindex="0" role="button"><span class="n">02 · Machine learning</span><h3>Aprender de los datos</h3><p>Clasificación, clustering, métricas y redes neuronales con experimentos controlados.</p></div>
@@ -214,7 +214,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space
       <button class="chip" data-filter="c1" aria-pressed="false">IA clásica</button>
       <button class="chip" data-filter="c2" aria-pressed="false">Machine learning</button>
       <button class="chip" data-filter="c3" aria-pressed="false">IA generativa</button>
-      <button class="chip" data-filter="team" aria-pressed="false">Prácticas en equipo</button>
+      <button class="chip" data-filter="team" aria-pressed="false">Proyectos en equipo</button>
       <label class="search"><span class="sr" hidden>Buscar</span><input id="q" type="search" placeholder="Buscar tecnología o tema…" aria-label="Buscar proyectos"></label>
     </div>
     <div class="grid" id="grid"></div>
@@ -224,7 +224,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space
 
 <section id="destacado" class="reveal" style="background:var(--surface-2);border-block:1px solid var(--line)">
   <div class="wrap">
-    <h2>Resultado destacado · Práctica 2</h2>
+    <h2>Resultado destacado · Predicción de riesgo de obesidad</h2>
     <p class="sub">Predicción de 7 niveles de obesidad sobre 5 150 registros. 8 escenarios de preprocesamiento × 4 modelos, con preprocesamiento ajustado solo en entrenamiento y una verificación automática de que cada cifra del informe se reproduce.</p>
     <div class="feature">
       <div class="panel">
@@ -247,10 +247,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space
 
 <section id="agente" class="reveal">
   <div class="wrap">
-    <h2>Práctica 3 · Un agente que crea material didáctico</h2>
+    <h2>Un agente que crea y audita material didáctico</h2>
     <p class="sub">El agente conversa con el docente, planifica una secuencia sobre la derivada, genera cada imagen con FLUX.1, la revisa con un LLM con visión y la regenera si no pasa la validación (hasta 3 intentos). Cada decisión queda registrada.</p>
+    <div class="insight" style="margin:0 0 24px"><b>Ninguna imagen final fue aprobada, y eso es el resultado.</b><p>El agente detectó en cada caso qué faltaba (la secante, la tangente, el triángulo de pendiente) y las clasificó como no recomendadas, en vez de entregar material matemáticamente incorrecto. Próximo paso: escena generada con IA + diagrama dibujado con código.</p></div>
     <div class="flow" aria-label="Flujo del agente">
-      <span>docente</span><i>→</i><span>planificar_secuencia</span><i>→</i><span>generar_imagen_flux</span><i>→</i><span>analizar_imagen</span><i>→</i><span>validar_consistencia</span><i>↺</i><span>guía de clase</span>
+      <span>docente</span><i>→</i><span>planificar_secuencia</span><i>→</i><span>generar_imagen_flux</span><i>→</i><span>analizar_imagen</span><i>→</i><span>validar_consistencia</span><i>↺</i><span>resolver_problema</span><i>→</i><span>clasificación para el docente</span>
     </div>
     <div class="gallery" id="gallery"></div>
     <p class="sub" style="margin-top:16px;font-size:14px">Situaciones de Colombia a la izquierda, el diagrama matemático a la derecha. Haz clic para ampliar. · <a href="https://youtu.be/ryY_GhJii_s">Ver video pitch ↗</a></p>
@@ -262,7 +263,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space
   <div class="wrap">
     <div><b style="color:var(--text)">Rafael Junior Flórez Rivera</b><br>Ingeniería de Sistemas e Informática · UNAL Medellín<br>
       <a href="https://github.com/Jflorez29-r">GitHub</a> · <a href="https://www.linkedin.com/in/rafael-junior-florez-rivera-41a87a27b">LinkedIn</a></div>
-    <div style="max-width:460px">Prácticas en equipo con Luisa María Rendón Grajales, Jerónimo Hoyos Botero (<a href="https://github.com/JeroHoyos">@JeroHoyos</a>) y Juanita Valentina Rosero Rosero. Curso dictado por el profesor Jaime Alberto Guzmán Luna.</div>
+    <div style="max-width:460px">Proyectos en equipo con Luisa María Rendón Grajales, Jerónimo Hoyos Botero (<a href="https://github.com/JeroHoyos">@JeroHoyos</a>) y Juanita Valentina Rosero Rosero. Curso dictado por el profesor Jaime Alberto Guzmán Luna.</div>
   </div>
 </footer>
 
@@ -297,8 +298,8 @@ const P = [
     stack:["scikit-fuzzy","numpy","Excel"], metric:"Mamdani manual + en Python",
     points:["Complementos (estándar, Yager), T-normas y T-conormas con gráficas.","Fuzzificación, agregación y defuzzificación por centroide.","Modificadores lingüísticos y efecto de agregar reglas."],
     dir:"01-ia-clasica/talleres/taller-3-logica-difusa", nb:"01-ia-clasica/talleres/taller-3-logica-difusa/taller_3_logica_difusa.ipynb" },
-  { id:"p1", c:"c1", team:true, title:"Sistema híbrido de asistencia jurídica", kind:"Práctica 1",
-    desc:"Sistema experto + lógica difusa + ontología OWL, integrados por un traductor que convierte el grafo en hechos del motor de reglas.",
+  { id:"p1", c:"c1", team:true, title:"Asistente jurídico híbrido", kind:"Proyecto",
+    desc:"Orientación jurídica inicial (violencia intrafamiliar, vivienda, conflictos territoriales): tipo de caso, urgencia, autoridad, norma y medida de protección.",
     stack:["Experta","rdflib","OWL-RL","scikit-fuzzy","pytest","uv"], metric:"17 tests pasando",
     points:["Arquitectura modular en src/ con contratos entre módulos.","Traductor dinámico: el conocimiento del dominio no queda quemado en el código.","Suite de pytest para ontología, sistema experto y traductor."],
     mine:["Módulo de ontología completo: modelado en Turtle, carga del grafo, razonamiento OWL-RL y sus tests.","Aportes al sistema basado en reglas (Experta)."],
@@ -318,8 +319,8 @@ const P = [
     stack:["TensorFlow","Keras","scikit-learn"], metric:"L1/L2 · Dropout · Early stopping",
     points:["Compuertas OR y XOR con perceptrón.","Regularización comparada en el conjunto de prueba.","Adam vs SGD y Grid Search de hiperparámetros."],
     dir:"02-machine-learning/talleres/taller-redes-neuronales", nb:"02-machine-learning/talleres/taller-redes-neuronales/taller_redes_neuronales_integrado.ipynb" },
-  { id:"p2", c:"c2", team:true, title:"Predicción de niveles de obesidad", kind:"Práctica 2",
-    desc:"8 escenarios de preprocesamiento × 4 clasificadores + K-Means y DBSCAN, con verificación automática de cifras.",
+  { id:"p2", c:"c2", team:true, title:"Predicción de riesgo de obesidad", kind:"Proyecto",
+    desc:"Tamizaje de 7 niveles de peso a partir de hábitos: 8 escenarios de preprocesamiento × 4 clasificadores + segmentación, con cifras verificadas.",
     stack:["pandas","scikit-learn","imbalanced-learn","Keras","PCA"], metric:"F1 macro 0.873 · ROC-AUC 0.988",
     points:["Muestreo estratificado, split 70/15/15 y preprocesamiento sin fuga de datos.","One-Hot, ordinal, StandardScaler, outliers Z-score y SMOTENC.","Celda final que compara 12 cifras del informe con la ejecución."],
     mine:["Componente no supervisado completo: K-Means (codo y silhouette), DBSCAN, PCA en 2D, perfil de clusters y comparación con las clases reales (ARI)."],
@@ -334,10 +335,11 @@ const P = [
     stack:["PyTorch","Diffusers","CLIP","Hugging Face"], metric:"8 secciones con mini-ejercicios",
     points:["Texto→imagen e imagen→imagen con parámetros controlados.","Control de composición con cross-attention.","Rectified Flow y comparación CLIP vs T5-XXL."],
     dir:"03-ia-generativa-y-agentica/talleres/taller-modelos-de-difusion", nb:"03-ia-generativa-y-agentica/talleres/taller-modelos-de-difusion/taller_modelos_de_difusion.ipynb" },
-  { id:"p3", c:"c3", team:true, title:"Agente que crea imágenes para enseñar cálculo", kind:"Práctica 3",
-    desc:"Agente LangChain/LangGraph con 5 tools que planifica, genera con FLUX.1, evalúa con visión y regenera.",
+  { id:"p3", c:"c3", team:true, title:"Agente de material visual para cálculo", kind:"Proyecto",
+    desc:"Agente LangGraph con 5 tools que planifica, genera con FLUX.1, evalúa con visión, regenera y reporta con honestidad qué material sirve.",
     stack:["LangChain","LangGraph","FLUX.1","Gemini","pydantic"], metric:"5 tools · trazabilidad completa",
-    points:["Tools tipadas con esquemas pydantic y salida estructurada.","Hasta 3 intentos por imagen; el análisis alimenta el siguiente prompt.","Registro de cada decisión, tool y respuesta del LLM."],
+    points:["Quien evalúa es distinto de quien genera; la decisión de regenerar la toman reglas fijas.","Hasta 3 intentos por imagen; el análisis alimenta el siguiente prompt.","Ninguna imagen final fue aprobada: el agente detectó los errores matemáticos del generador y lo reportó."],
+    mine:["Participé en todos los componentes del proyecto."],
     dir:"03-ia-generativa-y-agentica/practica-3-agente-imagenes-calculo", nb:"03-ia-generativa-y-agentica/practica-3-agente-imagenes-calculo/practica_3_agente_imagenes_calculo.ipynb", pdf:"03-ia-generativa-y-agentica/practica-3-agente-imagenes-calculo/documento_diseno.pdf", video:"https://youtu.be/ryY_GhJii_s" },
 ];
 const CORTE = { c1:"IA clásica", c2:"Machine learning", c3:"IA generativa" };

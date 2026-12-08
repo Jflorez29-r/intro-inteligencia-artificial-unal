@@ -20,8 +20,8 @@ Facultad de Minas · Universidad Nacional de Colombia · Sede Medellín · 2026
     <td align="center"><b>11</b><br><sub>trabajos</sub></td>
     <td align="center"><b>32</b><br><sub>notebooks</sub></td>
     <td align="center"><b>17</b><br><sub>tests pasando</sub></td>
-    <td align="center"><b>0.873</b><br><sub>F1 macro · Práctica 2</sub></td>
-    <td align="center"><b>5 tools</b><br><sub>agente · Práctica 3</sub></td>
+    <td align="center"><b>0.873</b><br><sub>F1 macro · riesgo de obesidad</sub></td>
+    <td align="center"><b>5 tools</b><br><sub>agente · material de cálculo</sub></td>
   </tr>
 </table>
 
@@ -37,7 +37,7 @@ Facultad de Minas · Universidad Nacional de Colombia · Sede Medellín · 2026
 
 ---
 
-Este repositorio reúne el trabajo práctico del curso, organizado en sus tres cortes: de la **IA simbólica** (reglas, ontologías, lógica difusa) al **machine learning** clásico y profundo, y de ahí a la **IA generativa y agéntica**. Los **talleres** son individuales; las **prácticas** son proyectos en equipo con informe y sustentación.
+Este repositorio reúne el trabajo práctico del curso, organizado en sus tres cortes: de la **IA simbólica** (reglas, ontologías, lógica difusa) al **machine learning** clásico y profundo, y de ahí a la **IA generativa y agéntica**. Los **talleres** son ejercicios individuales de aprendizaje; los **proyectos** se hicieron en equipo y cada uno ataca un problema concreto, con informe técnico y sustentación.
 
 ## Contenido
 
@@ -47,7 +47,7 @@ Este repositorio reúne el trabajo práctico del curso, organizado en sus tres c
 | [Taller 1 · Sistemas expertos](01-ia-clasica/talleres/taller-1-sistemas-expertos) | Individual | Reglas, hechos, *salience*, encadenamiento hacia adelante | Experta |
 | [Taller 2 · Ontologías](01-ia-clasica/talleres/taller-2-ontologias) | Individual | RDF, Turtle, SPARQL, inferencia OWL-RL | rdflib, owlrl |
 | [Taller 3 · Lógica difusa](01-ia-clasica/talleres/taller-3-logica-difusa) | Individual | T-normas, inferencia Mamdani, defuzzificación | scikit-fuzzy, Excel |
-| [**Práctica 1 · Sistema híbrido jurídico**](01-ia-clasica/practica-1-sistema-hibrido-juridico) | Equipo | Sistema experto + lógica difusa + ontología, integrados y con tests | Experta, rdflib, scikit-fuzzy, pytest, uv |
+| [**Asistente jurídico híbrido**](01-ia-clasica/practica-1-sistema-hibrido-juridico) | Proyecto en equipo | Sistema experto + lógica difusa + ontología, integrados y con tests | Experta, rdflib, scikit-fuzzy, pytest, uv |
 
 ### Corte 2 · Machine learning
 | Trabajo | Tipo | Temas | Stack |
@@ -55,28 +55,30 @@ Este repositorio reúne el trabajo práctico del curso, organizado en sus tres c
 | [Taller 4 · Aprendizaje supervisado](02-machine-learning/talleres/taller-4-aprendizaje-supervisado) | Individual | Árboles CART, KNN, SVM, cálculos manuales | scikit-learn |
 | [Taller 7 · No supervisado y métricas](02-machine-learning/talleres/taller-7-no-supervisado-y-metricas) | Individual | ROC/PR, K-Means, DBSCAN | scikit-learn |
 | [Taller · Redes neuronales](02-machine-learning/talleres/taller-redes-neuronales) | Individual | Perceptrón, regularización, softmax, optimizadores | TensorFlow / Keras |
-| [**Práctica 2 · Predicción de obesidad**](02-machine-learning/practica-2-prediccion-obesidad) | Equipo | 8 escenarios de preprocesamiento × 4 clasificadores + clustering | scikit-learn, imbalanced-learn, Keras |
+| [**Predicción de riesgo de obesidad**](02-machine-learning/practica-2-prediccion-obesidad) | Proyecto en equipo | 8 escenarios de preprocesamiento × 4 clasificadores + clustering | scikit-learn, imbalanced-learn, Keras |
 
 ### Corte 3 · IA generativa y agéntica
 | Trabajo | Tipo | Temas | Stack |
 |---|---|---|---|
 | [Taller · CNN e IA generativa](03-ia-generativa-y-agentica/talleres/taller-cnn-ia-generativa) | Individual | CNN, data augmentation, auto-atención, GPT-2, APIs de LLMs | Keras, Transformers, Gemini, Groq |
 | [Taller · Modelos de difusión](03-ia-generativa-y-agentica/talleres/taller-modelos-de-difusion) | Individual | Stable Diffusion, cross-attention, AdaLN, MM-DiT | PyTorch, Diffusers |
-| [**Práctica 3 · Agente de imágenes para cálculo**](03-ia-generativa-y-agentica/practica-3-agente-imagenes-calculo) | Equipo | Agente con tools que genera, evalúa y regenera imágenes | LangChain, LangGraph, FLUX.1, Gemini |
+| [**Agente de material visual para cálculo**](03-ia-generativa-y-agentica/practica-3-agente-imagenes-calculo) | Proyecto en equipo | Agente con tools que genera, evalúa y regenera imágenes didácticas | LangChain, LangGraph, FLUX.1, Gemini |
 
 ## Destacados
 
 <details open>
-<summary><b>🤖 Práctica 3 · Agente que genera, evalúa y regenera imágenes</b></summary>
+<summary><b>🤖 Agente de material visual para cálculo · genera, evalúa y regenera</b></summary>
 <br>
 
 Un agente LangGraph con 5 tools planifica una secuencia didáctica sobre la derivada, genera cada imagen con FLUX.1, la revisa con un LLM con visión y la regenera si no pasa la validación (máx. 3 intentos), con registro completo de sus decisiones.
+
+En el caso de estudio **ninguna imagen final fue aprobada**: el agente detectó que el generador no dibujaba con precisión la secante, la tangente o el triángulo de pendiente, y se lo reportó al docente en vez de entregar material incorrecto.
 
 <p align="center"><img src="03-ia-generativa-y-agentica/practica-3-agente-imagenes-calculo/salida/resumen_imagenes.png" alt="Imágenes del caso de estudio"></p>
 </details>
 
 <details>
-<summary><b>📊 Práctica 2 · 8 escenarios × 4 modelos, cifras verificadas automáticamente</b></summary>
+<summary><b>📊 Predicción de riesgo de obesidad · 8 escenarios × 4 modelos, cifras verificadas</b></summary>
 <br>
 
 | Modelo | F1 macro máximo |
@@ -90,7 +92,7 @@ El balanceo con SMOTENC fue el factor de mayor impacto (árbol: 0.707 → 0.846)
 </details>
 
 <details>
-<summary><b>⚖️ Práctica 1 · IA simbólica integrada y probada</b></summary>
+<summary><b>⚖️ Asistente jurídico híbrido · IA simbólica integrada y probada</b></summary>
 <br>
 
 Ontología OWL → razonador → traductor → motor de reglas, más un módulo difuso. Código modular en `src/` con **17 tests de pytest** en verde.
@@ -98,11 +100,11 @@ Ontología OWL → razonador → traductor → motor de reglas, más un módulo 
 
 ## Enfoque de datos
 Aunque es un curso de IA, varios trabajos se apoyan en prácticas de ingeniería de datos:
-- **Pipelines reproducibles**: preprocesamiento ajustado solo con entrenamiento, semillas fijas y verificación automática de cifras contra el informe (Práctica 2).
-- **Datos semiestructurados**: modelado, carga, consulta (SPARQL) y enriquecimiento por inferencia de grafos RDF (Taller 2, Práctica 1).
-- **Extracción estructurada con LLMs**: salida JSON validada con esquemas (Taller CNN-IA generativa, Práctica 3).
-- **Trazabilidad**: registro de cada decisión y llamada del agente (Práctica 3).
-- **Código modular y probado**: paquetes `src/` con contratos entre módulos y `pytest` (Práctica 1).
+- **Pipelines reproducibles**: preprocesamiento ajustado solo con entrenamiento, semillas fijas y verificación automática de cifras contra el informe (predicción de obesidad).
+- **Datos semiestructurados**: modelado, carga, consulta (SPARQL) y enriquecimiento por inferencia de grafos RDF (Taller 2, asistente jurídico).
+- **Extracción estructurada con LLMs**: salida JSON validada con esquemas (Taller CNN-IA generativa, agente de material visual).
+- **Trazabilidad**: registro de cada decisión y llamada del agente (agente de material visual).
+- **Código modular y probado**: paquetes `src/` con contratos entre módulos y `pytest` (asistente jurídico).
 
 ## Ejecución
 Cada carpeta tiene su propio README con las dependencias e instrucciones. Para instalar todo de una vez:
@@ -115,7 +117,7 @@ Los notebooks de deep learning y difusión están pensados para Google Colab con
 ## Autor
 **Rafael Junior Flórez Rivera** · [@Jflorez29-r](https://github.com/Jflorez29-r)
 
-Prácticas en equipo con Luisa María Rendón Grajales, Jerónimo Hoyos Botero ([@JeroHoyos](https://github.com/JeroHoyos)) 
+Proyectos en equipo con Luisa María Rendón Grajales, Jerónimo Hoyos Botero ([@JeroHoyos](https://github.com/JeroHoyos)) 
 
 <sub>Trabajo académico del curso dictado por el profesor Jaime Alberto Guzmán Luna. Los enunciados pertenecen al curso y no se incluyen aquí.</sub>
 

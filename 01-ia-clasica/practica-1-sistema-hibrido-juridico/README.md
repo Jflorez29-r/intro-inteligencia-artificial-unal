@@ -2,52 +2,56 @@
   <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/UNAL_Logosimbolo.svg" width="110" alt="Universidad Nacional de Colombia">
 </p>
 
-# Práctica 1 · Sistema híbrido de asistencia jurídica
+# Asistente jurídico híbrido con IA simbólica
 
-**Corte 1 · IA Clásica** — Introducción a la Inteligencia Artificial, Universidad Nacional de Colombia (Sede Medellín) · Grupo 1 · Equipo 5
+Sistema de orientación jurídica inicial que, a partir de los hechos de un caso, determina **qué tipo de caso es, qué tan urgente es, qué autoridad debe atenderlo, qué norma lo respalda y qué medida de protección aplica**. Combina un motor de reglas, lógica difusa y una ontología con razonamiento semántico.
 
-Sistema que combina los tres paradigmas clásicos de la IA simbólica aplicados a la orientación jurídica: un **sistema experto** basado en reglas, un **módulo de lógica difusa** para variables imprecisas y una **ontología RDF/OWL** con razonamiento semántico, unidos por un **traductor** que convierte el grafo de conocimiento en hechos del motor de reglas.
+📄 [Informe técnico](informe.pdf) · 📓 [Notebook de demostración](practica_1_sistema_hibrido.ipynb)
 
-## Arquitectura
+## El problema
+Una persona en situación de violencia intrafamiliar, en un conflicto de arrendamiento o en una disputa territorial muchas veces no sabe a qué entidad acudir ni qué tan urgente es su caso. Una primera orientación correcta (comisaría, inspección, juzgado) ahorra tiempo y, en casos de violencia, puede ser determinante.
+
+## La solución
+Cada paradigma resuelve una parte distinta del problema:
+
+| Necesidad | Técnica | Por qué esa técnica |
+|---|---|---|
+| Representar el dominio (casos, personas, autoridades, normas, medidas) | **Ontología RDF/OWL + razonador OWL-RL** | El conocimiento vive en un grafo editable; el razonador deduce relaciones implícitas (p. ej., que una autoridad judicial también es autoridad) |
+| Decidir la ruta jurídica | **Sistema experto (Experta)** | Reglas explicables y auditables, con prioridades (*salience*) para que los casos de violencia se atiendan primero |
+| Graduar urgencia y viabilidad | **Lógica difusa (scikit-fuzzy)** | Los hechos reales son imprecisos ("riesgo alto", "algo de evidencia"); un valor graduado es más fiel que un sí/no |
+| Conectar todo | **Traductor grafo → hechos** | El motor de reglas lee el grafo dinámicamente: agregar conocimiento al `.ttl` no requiere tocar el código Python |
 
 ```mermaid
 flowchart LR
     TTL[(ontologia_juridica.ttl)] --> ONT[Ontología<br/>rdflib + OWL-RL]
-    ONT -->|tripletas inferidas| TRAD[Integrador<br/>traductor Grafo → Hechos]
-    TRAD --> EXP[Sistema experto<br/>Experta: reglas + salience]
-    DIF[Lógica difusa<br/>scikit-fuzzy] --> EXP
-    EXP --> OUT[Recomendación jurídica]
+    ONT -->|grafo inferido| TRAD[Traductor<br/>grafo → hechos]
+    TRAD --> EXP[Sistema experto<br/>reglas + salience]
+    DIF[Lógica difusa<br/>urgencia · viabilidad] --> EXP
+    EXP --> OUT[Dictamen: tipo de caso, autoridad,<br/>norma y medida de protección]
 ```
 
-```text
-practica-1-sistema-hibrido-juridico/
-├── practica_1_sistema_hibrido.ipynb   # Notebook principal: demo de los 3 módulos + integración
-├── informe.pdf                        # Informe técnico entregado
-├── ontologia_juridica.ttl             # Ontología final (Turtle)
-├── data/ontologia_juridica.ttl        # Versión usada por los tests
-├── src/
-│   ├── experto/      # Hechos, base de conocimiento y motor de inferencia (Experta)
-│   ├── ontologia/    # Carga del grafo y razonador OWL-RL
-│   ├── integrador/   # Traductor dinámico Grafo RDF → hechos de Experta
-│   └── difuso/       # (la lógica difusa vive en el notebook)
-├── tests/            # Pruebas automatizadas con pytest
-├── docs/             # Contratos entre módulos, notas de compatibilidad y plan de trabajo
-└── laboratorio_experto.py             # Prototipo individual del sistema experto
-```
+## Decisiones de diseño
+- **Contratos entre módulos** ([`docs/arquitectura_y_contratos.md`](docs/arquitectura_y_contratos.md)): cada módulo define qué recibe y qué entrega, para poder desarrollarlos en paralelo y en ramas separadas de git.
+- **Sin conocimiento quemado en el código**: se exigió como prueba que un triple nuevo en el `.ttl` aparezca como hecho en el motor de reglas sin modificar Python.
+- **Prioridad explícita por gravedad**: tres niveles de reglas (violencia → vivienda → territorial), cada una con su justificación documentada.
+- **Compatibilidad**: `experta` no soporta Python moderno de fábrica; se documentó y aplicó el parche necesario ([`docs/compatibilidad_python_experta.md`](docs/compatibilidad_python_experta.md)).
 
-## Qué hace cada módulo
-- **Sistema experto** — hechos tipados, reglas jurídicas con prioridades (*salience*) y control de bucles para evitar disparos repetidos.
-- **Lógica difusa** — variables lingüísticas, modificadores (*muy*, *algo*), reglas difusas y defuzzificación para graduar la severidad de un caso.
-- **Ontología** — clases y propiedades del dominio jurídico en Turtle; el razonador OWL-RL deriva relaciones implícitas.
-- **Integrador** — lee el grafo ya razonado y declara dinámicamente los hechos en el motor de reglas, de modo que el conocimiento del dominio no queda “quemado” en el código.
+## Calidad
+- Código modular en `src/` (ontología, experto, integrador).
+- **17 tests con pytest**, todos pasando: ontología, sistema experto y traductor.
+- Dependencias fijadas con `uv` (`pyproject.toml` + `uv.lock`).
 
-## Cómo ejecutar
 ```bash
-uv sync                 # o: pip install experta rdflib owlrl scikit-fuzzy numpy matplotlib pytest
-uv run pytest tests/    # pruebas de ontología, sistema experto y traductor
+uv sync
+uv run pytest tests/
 jupyter notebook practica_1_sistema_hibrido.ipynb
 ```
-Ver [`docs/compatibilidad_python_experta.md`](docs/compatibilidad_python_experta.md) para los detalles de compatibilidad de `experta` con Python moderno.
+
+## Limitaciones y próximos pasos
+- Las reglas y la ontología fueron construidas por el equipo, sin validación de abogados; el sistema orienta y **no reemplaza asesoría legal**.
+- Cubre tres tipos de caso y un conjunto acotado de normas.
+- La entrada son hechos estructurados; un siguiente paso natural sería extraerlos de un relato en lenguaje natural con un LLM.
+- El módulo difuso vive en el notebook; falta empaquetarlo en `src/difuso/` con sus tests.
 
 ## Mi aporte
 - **Módulo de ontología completo**: modelado del dominio jurídico en Turtle, carga del grafo y razonamiento con OWL-RL (`src/ontologia/`, `ontologia_juridica.ttl`, `tests/test_ontologia.py`).
@@ -63,3 +67,5 @@ Ver [`docs/compatibilidad_python_experta.md`](docs/compatibilidad_python_experta
 
 ## Stack
 Python 3.10+ · `experta` · `rdflib` · `owlrl` · `scikit-fuzzy` · `pytest` · `uv`
+
+<sub>Desarrollado en el curso Introducción a la Inteligencia Artificial · Universidad Nacional de Colombia, Sede Medellín · 2026.</sub>
