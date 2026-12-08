@@ -280,7 +280,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space
 const REPO = "https://github.com/Jflorez29-r/intro-inteligencia-artificial-unal";
 const tree = p => `${REPO}/tree/main/${p}`;
 const blob = p => `${REPO}/blob/main/${p}`;
-const nbv  = p => `https://nbviewer.org/github/Jflorez29-r/intro-inteligencia-artificial-unal/blob/main/${p}`;
 
 const P = [
   { id:"t1", c:"c1", team:false, title:"Sistemas expertos con Experta", kind:"Taller 1",
@@ -389,7 +388,7 @@ grid.addEventListener("click", e => {
     <h4>Stack</h4><div class="pills">${p.stack.map(s => `<span class="pill">${s}</span>`).join("")}</div>
     <div class="dlg-links">
       <a class="btn primary" href="${tree(p.dir)}">Ver en GitHub ↗</a>
-      <a class="btn" href="${nbv(p.nb)}">Notebook renderizado ↗</a>
+      <a class="btn" href="${blob(p.nb)}">Ver notebook ↗</a>
       ${p.pdf ? `<a class="btn" href="${blob(p.pdf)}">Informe PDF ↗</a>` : ""}
       ${p.video ? `<a class="btn" href="${p.video}">Video pitch ↗</a>` : ""}
     </div>`;
